@@ -1,1 +1,44 @@
-# love-exe
+# LOVE.exe
+
+Uma apresentação branca, preta e vermelha de 60 segundos, com fotos e memes locais. Depois: pedido romântico, quatro desafios em terminal e vidro rachando sobre a própria tela do pedido, com as falas reais do dono. React + TypeScript + Vite. Sem backend, autenticação, analytics, cookies ou armazenamento do nome.
+
+## Executar
+
+Node.js 22.18+ ou 24 LTS.
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+npm test
+```
+
+`npm run build` valida TypeScript e gera `dist/`. Em CI, use `npm ci`. Nenhuma variável de ambiente necessária. Nenhum segredo deve ser colocado no frontend.
+
+## Mídias e edição
+
+O [inventário completo](ASSET_INVENTORY.md) lista todos os arquivos, dimensões, durações, associações e reservas não utilizadas. O site usa diretamente os arquivos originais MP4/M4A/JPG/PNG fornecidos, sem downloads ou conversões. Os MP4s são reproduzidos como áudio. O GIF gatinhos pulando.gif é usado na vitória; no modo reduzido, há uma foto estática de Afrodite.
+
+- `src/data/media.ts`: caminhos reais de trilha, risada, vitória, falas, efeitos e gatos; nomes codificados corretamente, incluindo espaços e emojis.
+- `src/data/slides.ts`: conteúdo, imagens e duração. Total 60.000ms. Slide 9 é apenas texto preto no branco durante 4s. Slide 10 é só título e fotos de Nyx, Zeus e Afrodite.
+- `src/data/puzzles.ts`: respostas aceitas, normalização, três níveis de deboche/dica e feedback.
+- `src/data/cutscene.ts`: pausa, intervalo, legendas e ponto da quebra relativo à gravação.
+- `src/machine.ts`: máquina de estados preservada.
+- `src/useAudio.ts`: uma instância de música, pausa/retomada sem reinício e canais dos demais sons. Não aplica distorção adicional à trilha já comprimida.
+
+O efeito Slowly Breaking Glass acompanha o desenho progressivo das rachaduras; glass crack effect toca na quebra definitiva. A antiga tela de hipnose foi removida. As legendas acompanham as etapas das falas reais; `ended` libera a próxima fala e o fim real de kudakero.m4a dispara a quebra. Há limites de espera em caso de mídia com falha. A tradução editorial e o ponto fino da invocação podem ser ajustados em `cutscene.ts`; veja limites da inspeção no inventário.
+
+O botão discreto “Próximo slide” permite avançar manualmente; o avanço automático continua ativo. O menu discreto `⚙ som / efeitos` controla volume, mute e movimento reduzido. O site respeita `prefers-reduced-motion`. O áudio tenta iniciar em loop na abertura. Quando o navegador bloqueia o autoplay sonoro, a primeira interação libera a reprodução. COMEÇAR mantém a mesma faixa, sem reiniciar; ela toca continuamente, pausa abruptamente no pai solteiro e retoma nos gatos. Para ao entrar nos enigmas. A mesma risada não se empilha em cliques repetidos. Sair/pular/reiniciar interrompe a fala e limpa o timer da cena. Treachery começa aos 45s e segue após a quebra (ou ao pular), na tela com apenas SIM, sem botão de encerrar; para ao aceitar, encerrar ou reiniciar.
+
+Fotos usam `object-fit: contain`. Não há corte automático ou placeholders quando existe imagem real adequada. Os antigos placeholders permanecem nos arquivos, sem uso, conforme o inventário.
+
+## Fluxo e verificação
+
+SIM no primeiro pedido já vence. NÃO passa por quatro confirmações com posições alternadas. Os desafios aceitam 5, 20, GATO e TARTARUGAS (sem distinção de caixa, acentos ou espaços). Após eles, novo pedido; NÃO dispara a cutscene. Após a quebra, a mesma tela do pedido permanece, com SIM e sem NÃO, sem opção de encerrar nessa tela. SIM abre EBA/YIPPI, com gatinhos pulando.gif e o áudio yippee. Também é possível pular/encerrar a cena e reiniciar a experiência.
+
+Testes automatizados cobrem transições, respostas, duração de 60s, pausa dramática de 4s, legendas e existência de todos os caminhos de mídia usados. Faça uma revisão audiovisual após substituir gravações: entrada sem som, clique, continuidade, pausa, retorno, risada, falas, quebra e ambos os finais. Confira celular, Tab/Enter, mute e movimento reduzido.
+
+## Vercel
+
+Importe o repositório: preset **Vite**, Node **24.x**, instalação `npm ci`, build `npm run build`, saída `dist`. `vercel.json` já define framework, build e saída. Não precisa de rewrite: o fluxo vive no estado React e recarregar volta ao início. Nenhum deploy é realizado automaticamente.

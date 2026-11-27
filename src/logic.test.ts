@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest'
+import { transition } from './machine'
+import type { Phase } from './machine'
+import { isCorrect, normalizeAnswer, puzzles } from './data/puzzles'
+import { slides, slideEntrances } from './data/slides'
+import { cutscene } from './data/cutscene'
+import { media } from './data/media'
+import { releaseHasEnded } from './audioTimeline'
+
+describe('fluxo completo', () => {
+  it('permite vitória imediata e respeita encerramento após a cena', () => {
+    let phase: Phase = transition('entry', 'START')
+    phase = transition(phase, 'SLIDES_DONE')
+    expect(transition(phase, 'YES')).toBe('victory')
+    for (const event of ['CHALLENGE', 'SOLVED', 'NO', 'SCENE_DONE', 'EXIT'] as const) phase = transition(phase, event)
+    expect(phase).toBe('exit')
+    expect(transition(phase, 'RESTART')).toBe('entry')
+  })
+  it('não permite saltar etapas com eventos inválidos', () => {
+    expect(transition('entry', 'SOLVED')).toBe('entry')
+    expect(transition('puzzles', 'YES')).toBe('puzzles')
+    expect(transition('cutscene', 'EXIT')).toBe('exit')
+    expect(transition('lastChance', 'YES')).toBe('victory')
+  })
+})
+describe('respostas e dados da experiência', () => {
+  it('tolera caixa, espaços e acentos sem aceitar respostas vazias', () => {
+    expect(normalizeAnswer('  TÁR TARUGAS  ')).toBe('tartarugas')
+    for (const [i, answer] of ['5', '20', ' G a T o ', 'TÁRTARUGAS'].entries()) {
+      expect(isCorrect(answer, puzzles[i])).toBe(true)
+      expect(isCorrect('', puzzles[i])).toBe(false)
+      expect(isCorrect('não sei', puzzles[i])).toBe(false)
+      expect(puzzles[i].hints).toHaveLength(3)
+    }
+  })
+  it('mantém um minuto de apresentação e silêncio antes dos gatos', () => {
+    expect(slides).toHaveLength(11)
+    expect(slides.reduce((sum, slide) => sum + slide.duration, 0)).toBe(60000)
+    expect(slides[8].silent).toBe(true)
+    expect(slides[8].duration).toBe(4000)
+    expect(slides[8].images).toBeUndefined()
+    expect(slides[8].subtitle).toBeUndefined()
+    expect(slides[9].cats).toBe(true)
+    expect(slides[9].silent).toBeUndefined()
+  })
+  it('mantém legendas contíguas até o fim da cena', () => {
+    expect(cutscene.captions[0].start).toBe(0)
+    cutscene.captions.slice(1).forEach((caption, i) => expect(caption.start).toBe(cutscene.captions[i].end))
+    expect(cutscene.captions.at(-1)?.end).toBe(cutscene.duration)
+  })
+  it('reserva toda a fala de liberação antes da quebra e configura Treachery em 45s', () => {
+    expect(cutscene.captions[3].end - cutscene.captions[3].start).toBeCloseTo(cutscene.releaseDuration, 5)
+    expect(cutscene.tensionStart).toBe(45)
+    expect(decodeURIComponent(media.crack)).toContain('Slowly Breaking Glass')
+    expect(decodeURIComponent(media.shatter)).toContain('glass crack effect')
+    expect(decodeURIComponent(media.victoryGif)).toContain('gatinhos pulando.gif')
+  })
+  it('não quebra durante kudakero ou buffering; quebra no fim real ou após falha de áudio', () => {
+    const playing = { time: .45, playing: true, ended: false, failed: false }
+    expect(releaseHasEnded(playing, .45)).toBe(false)
+    expect(releaseHasEnded({ ...playing, playing: false }, 30)).toBe(false)
+    expect(releaseHasEnded({ ...playing, ended: true }, 3.6)).toBe(true)
+    expect(releaseHasEnded({ ...playing, failed: true }, 0)).toBe(false)
+    expect(releaseHasEnded({ ...playing, failed: true }, 4)).toBe(true)
+  })
+  it('define uma entrada para cada imagem, inclusive slides com mais de duas', () => {
+    slides.forEach((slide,i) => expect(slideEntrances[i]).toHaveLength(slide.cats ? 3 : slide.images?.length ?? 0))
+  })
+})
+
