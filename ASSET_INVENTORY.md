@@ -1,6 +1,6 @@
 # Inventário audiovisual — LOVE.exe
 
-Inspeção local: 23 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 WAVs antigos em assets. O GIF gatinhos pulando.gif tem 165×165 e 68 quadros, e aparece na vitória. Os MP4s são usados como fontes de áudio, sem exibir seus quadros. Dimensões das imagens medidas com System.Drawing; durações medidas pelo leitor de metadados do Windows. Nenhum original foi alterado, convertido ou baixado. Nomes originais preservados e codificados nos URLs em `src/data/media.ts`.
+Inspeção local: 25 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 WAVs antigos em assets. O GIF gatinhos pulando.gif tem 165×165 e 68 quadros, e aparece na vitória. Os MP4s são usados como fontes de áudio, sem exibir seus quadros. Dimensões das imagens medidas com System.Drawing; durações medidas pelo leitor de metadados do Windows. Nenhum original foi alterado, convertido ou baixado. Nomes originais preservados e codificados nos URLs em `src/data/media.ts`.
 
 ## Imagens em public/assets/images
 
@@ -9,17 +9,19 @@ Inspeção local: 23 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 
 | apaixonado.jpg | 533×375 | Emoji apaixonado; abertura e slide 1 |
 | pfvr.jpg | 612×602 | Emoji implorando; abertura e slide 11 |
 | beijado.png | 348×348 | Emoji cheio de beijos; slide 1 |
-| eu.jpg | 1200×1600 | Selfie do candidato; slides 2 e 4 |
+| eu.jpg | 1200×1600 | Selfie do candidato; slide 2 |
 | joia.jpg | 156×148 | Emoji joinha em resolução baixa; slide 2 |
 | se liga nos braco.jpg | 1200×1600 | Foto mostrando os braços; slide 3 |
 | mostrar o braco com essas orelhinhas kawai dao um charme.jpg | 1200×1600 | Foto lateral do braço; slide 3 |
-| apontando pra camera.jpg | 432×462 | Homem apontando, com watermark já na imagem; slides 2 e 4 |
+| apontando pra camera.jpg | 432×462 | Homem apontando, com watermark já na imagem; slide 2 |
+| programer.jpg | 1200×986 | Meme de programador com fundo binário; slide 4 |
+| menino hacker homem.jpg | 404×280 | Meme “Felipe / habilidade: quebrar códigos”; slide 4 |
 | todas as lingas.jpg | 1200×1200 | Emoji com globo; slide 5 |
 | MAGO FODA.jpg | 464×431 | Mago; slide 6 |
 | d20.png | 2500×2500 | Dado de RPG; slide 6 |
 | eu sou diamante eu sou eu sou.png | 1600×1200 | Foto do monitor com Valorant; slide 7 |
 | dublado.jpg | 460×498 | Gato diante de microfone; slide 7 |
-| casal muac.jpg | 554×554 | Emojis se beijando; slides 1 e 8 |
+| casal muac.jpg | 554×554 | Emojis se beijando; slide 8 |
 | coracao.jpg | 800×710 | Coração com fundo quadriculado já na imagem; slides 1 e 8 |
 | ninin.jpg | 720×1600 | Nyx; slide 10. Associação confirmada pelo usuário |
 | zezeco.jpg | 900×1600 | Zeus junto do candidato; slide 10. Associação confirmada pelo usuário |

@@ -28,7 +28,7 @@ export const slides: Slide[] = [
   { title: 'MOTIVOS PRA', red: 'ME NAMORAR', duration: 5000, images: ['apaixonado.jpg', 'beijado.png', 'coracao.jpg'] },
   { title: 'EU SOU MUITO', red: 'LEGAL!!!!!', subtitle: 'fonte: eu mesmo', duration: 5000, images: ['eu.jpg', 'joia.jpg', 'apontando pra camera.jpg'] },
   { title: 'TENHO', red: '40 DE BRAÇO 💪', duration: 5000, images: ['se liga nos braco.jpg', 'mostrar o braco com essas orelhinhas kawai dao um charme.jpg'] },
-  { title: 'SOU GAROTO DE', red: 'PROGRAMA', subtitle: 'você está literalmente usando um exemplo agora', duration: 5000, images: ['eu.jpg', 'apontando pra camera.jpg'] },
+  { title: 'SOU GAROTO DE', red: 'PROGRAMA', subtitle: 'você está literalmente usando um exemplo agora', duration: 5000, images: ['programer.jpg', 'menino hacker homem.jpg'] },
   { title: 'FALO', red: '6 IDIOMAS', lines: ['Português e inglês: fluente.', 'Espanhol: avançado.', 'Francês e italiano: Duolingo.', 'Japonês: anime.'], subtitle: 'bonjour bankai arrivederci', duration: 7000, images: ['todas as lingas.jpg'] },
   { title: 'SOU NERD E', red: 'MESTRO RPG', subtitle: 'crio mundos inteiros e problemas para meus amigos resolverem', duration: 6000, images: ['MAGO FODA.jpg', 'd20.png', 'LITERALMENTE EU.jpg', 'maguinho.jpg'] },
   { title: 'SOU DIAMANTE NO VALORANT', red: 'E ASPIRANTE A DUBLADOR', duration: 6000, images: ['eu sou diamante eu sou eu sou.png', 'dublado.jpg'] },
