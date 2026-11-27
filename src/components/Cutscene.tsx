@@ -6,7 +6,7 @@ type Stage = 'pause' | 'revelation' | 'gap' | 'release' | 'shatter'
 interface Props {
   onDone: () => void; onExit: () => void; onShatter: () => void; onCrack: () => void
   narration: (release?: boolean) => void; startTension: () => void
-  stopVoice: () => void; stopEffects: () => void
+  stopVoice: () => void; stopCracking: () => void
   voiceSnapshot: () => { time: number; ended: boolean; failed: boolean; playing: boolean } | null
 }
 // Desenho vetorial original do vidro: troncos e ramificações, revelados por traço.
@@ -48,7 +48,8 @@ export function Cutscene(props: Props) {
       } else if (stage === 'shatter' && elapsed >= cutscene.tail) callbacks.current.onDone()
       setFrame({ stage, broken, progress: crackSince ? Math.min(1,(performance.now()-crackSince)/1000/cutscene.crackDuration) : 0 })
     }, 33)
-    return () => { window.clearInterval(interval); callbacks.current.stopVoice(); callbacks.current.stopEffects() }
+    // A quebra dura mais que a animação: deixa esse som terminar na tela do SIM.
+    return () => { window.clearInterval(interval); callbacks.current.stopVoice(); callbacks.current.stopCracking() }
   }, [])
   const caption = { pause: '', revelation: cutscene.captions[1].text, gap: '', release: cutscene.captions[3].text, shatter: '' }[frame.stage]
   return <section className={`glass-scene-overlay ${frame.broken ? 'glass-broken' : ''}`} aria-label="Vidro rachando sobre o pedido" >

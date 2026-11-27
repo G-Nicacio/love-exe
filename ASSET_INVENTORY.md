@@ -42,7 +42,7 @@ As fotos preservam a proporção e usam `object-fit: contain`; não há recorte 
 | ittai itsu kara.m4a | 5,952 s | Primeira fala da revelação, após 1,2 s de pausa |
 | kudakero.m4a | 3,520 s | Invocação após a primeira fala; a quebra aguarda o fim real de kudakero.m4a |
 | Treachery.mp4 | 202,120 s | Fundo da cutscene a 22% do volume selecionado, começa aos 45 segundos com a primeira fala e continua após a quebra até SIM, encerrar ou reiniciar |
-| glass crack effect.mp4 | 8,533 s | Quebra definitiva do vidro, no fim da invocação |
+| glass crack effect.mp4 | 8,533 s | Quebra definitiva do vidro, no fim da invocação; toca até o fim mesmo após a animação |
 | Slowly Breaking Glass Sound Effect.mp4 | 8,042 s | Rachaduras progressivas sobre a tela do pedido, começando com a primeira fala; interrompido na quebra |
 | acerto.wav | 0,700 s | Efeito sintético anterior mantido apenas para resposta correta |
 | vitoria.wav | 3,000 s | Não utilizado; substituído por yippee |

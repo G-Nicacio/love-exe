@@ -42,7 +42,7 @@ export default function App() {
     if (phase !== 'cutscene' && phase !== 'lastChance') audio.stopTension()
     if (phase === 'entry' || phase === 'exit') audio.stopEffects()
   }, [phase, audio.stopMusic, audio.stopVoice, audio.stopTension, audio.stopEffects])
-  function yes() { audio.stopMusic(); audio.stopTension(); audio.effect('vitoria'); send('YES') }
+  function yes() { audio.stopMusic(); audio.stopTension(); audio.stopEffects(); audio.effect('vitoria'); send('YES') }
   return <div className={`app phase-${phase} ${reduced ? 'reduced-motion' : ''}`}>
     <main ref={main}>
       {phase === 'entry' && <Entry onStart={value => { setName(value); audio.start(); send('START') }} />}
@@ -51,15 +51,12 @@ export default function App() {
       {phase === 'puzzles' && <Puzzles onDone={() => send('SOLVED')} onCorrect={() => audio.effect('acerto')} onHelp={() => audio.effect('risada')} />}
       {(phase === 'finalProposal' || phase === 'cutscene' || phase === 'lastChance') && <div className="proposal-scene">
         <div inert={phase === 'cutscene'}><Proposal final name={name} hideNo={phase === 'lastChance' || glassBroken} disabled={phase === 'cutscene'} onYes={yes} onNo={() => { setGlassBroken(false); audio.stopMusic(); send('NO') }} /></div>
-        {phase === 'cutscene' && <Cutscene onDone={() => send('SCENE_DONE')} onExit={() => send('EXIT')} onShatter={() => { setGlassBroken(true); audio.effect('vidro') }} onCrack={() => audio.effect('rachadura')} narration={audio.narration} startTension={audio.startTension} stopVoice={audio.stopVoice} stopEffects={audio.stopEffects} voiceSnapshot={audio.voiceSnapshot} />}
+        {phase === 'cutscene' && <Cutscene onDone={() => send('SCENE_DONE')} onExit={() => send('EXIT')} onShatter={() => { setGlassBroken(true); audio.effect('vidro') }} onCrack={() => audio.effect('rachadura')} narration={audio.narration} startTension={audio.startTension} stopVoice={audio.stopVoice} stopCracking={audio.stopCracking} voiceSnapshot={audio.voiceSnapshot} />}
       </div>}
       {(phase === 'victory' || phase === 'exit') && <Ending name={name} victory={phase === 'victory'} reducedMotion={reduced} onRestart={() => send('RESTART')} />}
     </main>
-    <details className="settings"><summary>⚙ som / efeitos</summary><div><button className="text-button" onClick={() => setReduced(value => !value)} aria-pressed={reduced}>{reduced ? 'Movimento reduzido' : 'Reduzir movimento'}</button><button className="sound-button" onClick={() => audio.setMuted(value => !value)} aria-label={audio.muted ? 'Ativar som' : 'Silenciar'} aria-pressed={audio.muted}>{audio.muted ? '🔇 Mudo' : '🔊 Silenciar'}</button><label>Volume<input aria-label="Volume" type="range" min="0" max="1" step="0.01" value={audio.volume} onChange={event => audio.setVolume(Number(event.target.value))} /></label><span role="status">Trilha: {({idle:'não iniciada',loading:'carregando',playing:audio.muted ? 'tocando, silenciada' : 'tocando',paused:'pausada',missing:'arquivo ausente ou inválido',blocked:'bloqueada pelo navegador'})[audio.musicStatus]}</span></div></details>
+    <details className="settings"><summary>⚙ som / efeitos</summary><div><button className="text-button" onClick={() => setReduced(value => !value)} aria-pressed={reduced}>{reduced ? 'Movimento reduzido' : 'Reduzir movimento'}</button><button className="sound-button" onClick={() => audio.setMuted(value => !value)} aria-label={audio.muted ? 'Ativar som' : 'Silenciar'} aria-pressed={audio.muted}>{audio.muted ? '🔇 Mudo' : '🔊 Silenciar'}</button><label>Volume das músicas<input aria-label="Volume das músicas" type="range" min="0" max="1" step="0.01" value={audio.volume} onChange={event => audio.setVolume(Number(event.target.value))} /></label><span role="status">Trilha: {({idle:'não iniciada',loading:'carregando',playing:audio.muted ? 'tocando, silenciada' : 'tocando',paused:'pausada',missing:'arquivo ausente ou inválido',blocked:'bloqueada pelo navegador'})[audio.musicStatus]}</span></div></details>
     {(phase === 'slides' || phase === 'proposal') && (audio.musicStatus === 'missing' || audio.musicStatus === 'blocked') && <p className="audio-error" role="status">{audio.musicStatus === 'missing' ? 'A trilha local não carregou.' : 'Áudio bloqueado pelo navegador.'} {((phase === 'slides' && musicAllowed) || phase === 'proposal') && <button className="text-button" onClick={audio.retry}>Tentar áudio</button>}</p>}
     {audio.audioError && <p className="effect-error" role="status">Um efeito não carregou. O texto continua funcionando.</p>}
   </div>
 }
-
-
-

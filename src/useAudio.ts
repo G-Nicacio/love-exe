@@ -1,13 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { media } from './data/media'
 import { cutscene } from './data/cutscene'
+import { AudioMixer } from './audioMixer'
 export const MUSIC_PATH = media.music
 export type Effect = 'acerto' | 'vitoria' | 'vidro' | 'risada' | 'rachadura'
+const effectPaths: Record<Effect, string> = {
+  acerto: '/assets/audio/acerto.wav', vitoria: media.victory,
+  vidro: media.shatter, risada: media.laugh, rachadura: media.crack,
+}
 export function useAudio() {
   const music = useRef<HTMLAudioElement | null>(null)
   const voice = useRef<HTMLAudioElement | null>(null)
   const tension = useRef<HTMLAudioElement | null>(null)
   const effects = useRef(new Map<Effect, HTMLAudioElement>())
+  const mixer = useRef<AudioMixer | null>(null)
   const [volume, setVolume] = useState(.35)
   const [muted, setMuted] = useState(false)
   const [musicStatus, setMusicStatus] = useState<'idle'|'loading'|'playing'|'paused'|'missing'|'blocked'>('idle')
@@ -26,6 +32,11 @@ export function useAudio() {
     tension.current = new Audio(media.tension); tension.current.loop = true
     tension.current.preload = 'metadata'
     tension.current.onplaying = () => { if (!tensionIntent.current) tension.current?.pause() }
+    for (const [name, path] of Object.entries(effectPaths)) {
+      const effect = new Audio(path)
+      effect.preload = 'auto'
+      effects.current.set(name as Effect, effect)
+    }
     return () => {
       intent.current = false
       tensionIntent.current = false
@@ -33,24 +44,54 @@ export function useAudio() {
         if (audio) { audio.pause(); audio.onloadedmetadata = null; audio.onplaying = null; audio.onpause = null; audio.onerror = null; audio.removeAttribute('src'); audio.load() }
       }
       effects.current.clear()
+      mixer.current?.dispose()
+      mixer.current = null
     }
   }, [])
   useEffect(() => {
-    for (const track of [music.current, voice.current, ...effects.current.values()]) {
-      if (track) { track.volume = volume; track.muted = muted }
+    for (const track of [voice.current, ...effects.current.values()]) {
+      if (track) { track.volume = 1; track.muted = muted }
     }
-    if (tension.current) { tension.current.volume = volume * .22; tension.current.muted = muted }
+    if (mixer.current) mixer.current.setSettings(volume, muted)
+    else {
+      if (music.current) { music.current.volume = volume; music.current.muted = muted }
+      if (tension.current) { tension.current.volume = volume * .22; tension.current.muted = muted }
+    }
   }, [volume, muted])
+  const unlock = useCallback(() => {
+    if (!mixer.current && 'AudioContext' in window && music.current && tension.current) {
+      const bus = new AudioMixer(new AudioContext())
+      mixer.current = bus
+      bus.attachMusic(music.current)
+      bus.attachMusic(tension.current, .22)
+      bus.setSettings(settings.current.volume, settings.current.muted)
+      for (const path of Object.values(effectPaths)) void bus.prepareEffect(path)
+    }
+    if (mixer.current?.context.state === 'suspended') void mixer.current.context.resume().catch(() => setAudioError(true))
+  }, [])
+  useEffect(() => {
+    // Executado no gesto real, inclusive ao ajustar o slider no celular.
+    document.addEventListener('pointerdown', unlock)
+    document.addEventListener('pointerup', unlock)
+    document.addEventListener('keydown', unlock)
+    return () => {
+      document.removeEventListener('pointerdown', unlock)
+      document.removeEventListener('pointerup', unlock)
+      document.removeEventListener('keydown', unlock)
+    }
+  }, [unlock])
   const play = useCallback((track: HTMLAudioElement | null, level = 1) => {
     if (!track) return
-    track.volume = settings.current.volume * level; track.muted = settings.current.muted
+    const isMusic = track === music.current || track === tension.current
+    track.volume = isMusic ? (mixer.current ? 1 : settings.current.volume * level) : 1
+    track.muted = settings.current.muted
     void track.play().catch(error => { if (!(error instanceof DOMException && error.name === 'AbortError')) setAudioError(true) })
   }, [])
   const start = useCallback(() => {
     intent.current = true
     const track = music.current
     if (!track || (!track.paused && track.readyState >= 3)) return
-    track.volume = settings.current.volume; track.muted = settings.current.muted
+    track.volume = mixer.current ? 1 : settings.current.volume; track.muted = settings.current.muted
     setMusicStatus('loading')
     void track.play().then(() => { if (!intent.current) track.pause() }).catch(error => {
       if (error instanceof DOMException && error.name === 'AbortError') return
@@ -64,16 +105,23 @@ export function useAudio() {
     tensionIntent.current = false
     if (tension.current) { tension.current.onloadedmetadata = null; tension.current.pause() }
   }, [])
-  const stopEffects = useCallback(() => { effects.current.forEach(track => track.pause()) }, [])
+  const stopEffects = useCallback(() => { effects.current.forEach(track => track.pause()); mixer.current?.stopEffects() }, [])
+  const stopCracking = useCallback(() => {
+    effects.current.get('rachadura')?.pause()
+    mixer.current?.stopEffect(effectPaths.rachadura)
+  }, [])
   const effect = useCallback((name: Effect) => {
     // Um canal por efeito: spam de ajuda nunca empilha a mesma risada.
-    effects.current.get(name)?.pause()
-    if (name === 'vidro') effects.current.get('rachadura')?.pause()
-    const paths: Record<Effect,string> = { acerto: '/assets/audio/acerto.wav', vitoria: media.victory, vidro: media.shatter, risada: media.laugh, rachadura: media.crack }
-    const track = new Audio(paths[name]); effects.current.set(name,track)
+    const track = effects.current.get(name)
+    if (!track) return
+    track.pause()
+    mixer.current?.stopEffect(effectPaths[name])
+    if (name === 'vidro') stopCracking()
+    if (mixer.current?.playEffect(effectPaths[name])) return
+    track.currentTime = 0
     track.onerror = () => setAudioError(true)
     play(track)
-  }, [play])
+  }, [play, stopCracking])
   const narration = useCallback((release = false) => {
     const track = voice.current
     if (!track) return
@@ -97,5 +145,5 @@ export function useAudio() {
     const track = voice.current
     return track ? { time: track.currentTime, ended: track.ended, failed: Boolean(track.error), playing: !track.paused } : null
   }, [])
-  return { volume, setVolume, muted, setMuted, musicStatus, audioError, start, retry, stopMusic, stopVoice, stopTension, stopEffects, effect, narration, startTension, voiceSnapshot }
+  return { volume, setVolume, muted, setMuted, musicStatus, audioError, start, retry, stopMusic, stopVoice, stopTension, stopEffects, stopCracking, effect, narration, startTension, voiceSnapshot }
 }
