@@ -3,6 +3,8 @@ import { media } from './data/media'
 import { cutscene } from './data/cutscene'
 import { AudioMixer } from './audioMixer'
 export const MUSIC_PATH = media.music
+// Volume fixo das duas falas: 0 = silêncio, 1 = original. Independente das músicas.
+export const VOICE_BASE_VOLUME = .7
 export type Effect = 'acerto' | 'vitoria' | 'vidro' | 'risada' | 'rachadura'
 const effectPaths: Record<Effect, string> = {
   acerto: '/assets/audio/acerto.wav', vitoria: media.victory,
@@ -49,7 +51,8 @@ export function useAudio() {
     }
   }, [])
   useEffect(() => {
-    for (const track of [voice.current, ...effects.current.values()]) {
+    if (voice.current) { voice.current.volume = mixer.current ? 1 : VOICE_BASE_VOLUME; voice.current.muted = muted }
+    for (const track of effects.current.values()) {
       if (track) { track.volume = 1; track.muted = muted }
     }
     if (mixer.current) mixer.current.setSettings(volume, muted)
@@ -64,6 +67,7 @@ export function useAudio() {
       mixer.current = bus
       bus.attachMusic(music.current)
       bus.attachMusic(tension.current, .22)
+      if (voice.current) bus.attachVoice(voice.current, VOICE_BASE_VOLUME)
       bus.setSettings(settings.current.volume, settings.current.muted)
       for (const path of Object.values(effectPaths)) void bus.prepareEffect(path)
     }
@@ -83,7 +87,7 @@ export function useAudio() {
   const play = useCallback((track: HTMLAudioElement | null, level = 1) => {
     if (!track) return
     const isMusic = track === music.current || track === tension.current
-    track.volume = isMusic ? (mixer.current ? 1 : settings.current.volume * level) : 1
+    track.volume = isMusic ? (mixer.current ? 1 : settings.current.volume * level) : track === voice.current && !mixer.current ? VOICE_BASE_VOLUME : 1
     track.muted = settings.current.muted
     void track.play().catch(error => { if (!(error instanceof DOMException && error.name === 'AbortError')) setAudioError(true) })
   }, [])

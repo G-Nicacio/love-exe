@@ -20,6 +20,20 @@ function fakeContext() {
 }
 afterEach(() => vi.unstubAllGlobals())
 describe('mixagem de áudio', () => {
+  it('mantém o volume base da voz independente do slider, respeitando o mute geral', () => {
+    const { context, gains } = fakeContext()
+    const mixer = new AudioMixer(context)
+    mixer.attachVoice({ volume:1 }, .8)
+    mixer.attachMusic({ volume:1 })
+    mixer.setSettings(0,false)
+    expect(gains[1].gain.setTargetAtTime).toHaveBeenLastCalledWith(.8,2,.015)
+    expect(gains[2].gain.setTargetAtTime).toHaveBeenLastCalledWith(0,2,.015)
+    mixer.setSettings(1,true)
+    expect(gains[1].gain.setTargetAtTime).toHaveBeenLastCalledWith(0,2,.015)
+    mixer.setSettings(.5,false)
+    expect(gains[1].gain.setTargetAtTime).toHaveBeenLastCalledWith(.8,2,.015)
+    mixer.dispose()
+  })
   it('slider zero silencia ambas as músicas sem reduzir os efeitos; mute silencia todos', () => {
     const { context, gains } = fakeContext()
     const mixer = new AudioMixer(context)
