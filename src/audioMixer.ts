@@ -7,7 +7,7 @@ export class AudioMixer {
   private playing = new Map<string, AudioBufferSourceNode>()
   private requests = new AbortController()
   private disposed = false
-  private volume = .35
+  private volume = .5
   private muted = false
 
   constructor(readonly context: AudioContext) {
