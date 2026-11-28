@@ -1,13 +1,13 @@
 # Inventário audiovisual — LOVE.exe
 
-Inspeção local: 25 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 WAVs antigos em assets. O GIF gatinhos pulando.gif tem 165×165 e 68 quadros, e aparece na vitória. Os MP4s são usados como fontes de áudio, sem exibir seus quadros. Dimensões das imagens medidas com System.Drawing; durações medidas pelo leitor de metadados do Windows. Nenhum original foi alterado, convertido ou baixado. Nomes originais preservados e codificados nos URLs em `src/data/media.ts`.
+Inspeção local: 28 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 WAVs antigos em assets. O GIF gatinhos pulando.gif tem 165×165 e 68 quadros, e aparece na vitória. Os MP4s são usados como fontes de áudio, sem exibir seus quadros. Dimensões das imagens medidas com System.Drawing; durações medidas pelo leitor de metadados do Windows. Nenhum original foi alterado, convertido ou baixado. Nomes originais preservados e codificados nos URLs em `src/data/media.ts`.
 
 ## Imagens em public/assets/images
 
 | Arquivo | Dimensões | Conteúdo observado / uso |
 | --- | --- | --- |
 | apaixonado.jpg | 533×375 | Emoji apaixonado; abertura e slide 1 |
-| pfvr.jpg | 612×602 | Emoji implorando; abertura e slide 11 |
+| pfvr.jpg | 612×602 | Emoji implorando; abertura e slide 12 |
 | beijado.png | 348×348 | Emoji cheio de beijos; slide 1 |
 | eu.jpg | 1200×1600 | Selfie do candidato; slide 2 |
 | joia.jpg | 156×148 | Emoji joinha em resolução baixa; slide 2 |
@@ -16,21 +16,24 @@ Inspeção local: 25 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 
 | apontando pra camera.jpg | 432×462 | Homem apontando, com watermark já na imagem; slide 2 |
 | programer.jpg | 1200×986 | Meme de programador com fundo binário; slide 4 |
 | menino hacker homem.jpg | 404×280 | Meme “Felipe / habilidade: quebrar códigos”; slide 4 |
-| todas as lingas.jpg | 1200×1200 | Emoji com globo; slide 5 |
-| MAGO FODA.jpg | 464×431 | Mago; slide 6 |
-| d20.png | 2500×2500 | Dado de RPG; slide 6 |
-| eu sou diamante eu sou eu sou.png | 1600×1200 | Foto do monitor com Valorant; slide 7 |
-| dublado.jpg | 460×498 | Gato diante de microfone; slide 7 |
-| casal muac.jpg | 554×554 | Emojis se beijando; slide 8 |
-| coracao.jpg | 800×710 | Coração com fundo quadriculado já na imagem; slides 1 e 8 |
-| ninin.jpg | 720×1600 | Nyx; slide 10. Associação confirmada pelo usuário |
-| zezeco.jpg | 900×1600 | Zeus junto do candidato; slide 10. Associação confirmada pelo usuário |
-| afrodite.jpg | 959×1280 | Afrodite; slide 10 |
-| bejando.png | 512×512 | Emoji mandando beijo; slide 11 |
-| apontando pra algo achando foda.jpg | 680×538 | Desenho de pessoas apontando; slide 11 |
+| chef de cozinha.jpg | 991×1300 | Clipart de cozinheiro; slide 5 |
+| eu cozinhando.jpg | 335×568 | Meme de cozinheiro; slide 5 |
+| chef jacquin.png | 832×623 | Meme de Jacquin; slide 5 |
+| todas as lingas.jpg | 1200×1200 | Emoji com globo; slide 6 |
+| MAGO FODA.jpg | 464×431 | Mago; slide 7 |
+| d20.png | 2500×2500 | Dado de RPG; slide 7 |
+| eu sou diamante eu sou eu sou.png | 1600×1200 | Foto do monitor com Valorant; slide 8 |
+| dublado.jpg | 460×498 | Gato diante de microfone; slide 8 |
+| casal muac.jpg | 554×554 | Emojis se beijando; slide 9 |
+| coracao.jpg | 800×710 | Coração com fundo quadriculado já na imagem; slides 1 e 9 |
+| ninin.jpg | 720×1600 | Nyx; slide 11. Associação confirmada pelo usuário |
+| zezeco.jpg | 900×1600 | Zeus junto do candidato; slide 11. Associação confirmada pelo usuário |
+| afrodite.jpg | 959×1280 | Afrodite; slide 11 |
+| bejando.png | 512×512 | Emoji mandando beijo; slide 12 |
+| apontando pra algo achando foda.jpg | 680×538 | Desenho de pessoas apontando; slide 12 |
 | gato rindo.jpg | 478×418 | Gato rindo e apontando; ajuda nos quatro desafios |
-| LITERALMENTE EU.jpg | 447×447 | Gato mago; slide 6 |
-| maguinho.jpg | 554×554 | Emoji mago; slide 6 |
+| LITERALMENTE EU.jpg | 447×447 | Gato mago; slide 7 |
+| maguinho.jpg | 554×554 | Emoji mago; slide 7 |
 
 As fotos preservam a proporção e usam `object-fit: contain`; não há recorte automático dos gatos. Os fundos quadriculados que já existem em certos arquivos não foram removidos.
 
@@ -38,7 +41,7 @@ As fotos preservam a proporção e usam `object-fit: contain`; não há recorte 
 
 | Arquivo | Duração | Associação |
 | --- | --- | --- |
-| Hotline Bling - Drake low quality.mp4 | 208,533 s | Música em loop desde a abertura (autoplay quando permitido, senão na primeira interação), slideshow e pedido inicial; mesma instância, pausa no slide 9 e retomada no 10. Sem processamento adicional |
+| Hotline Bling - Drake low quality.mp4 | 208,533 s | Música em loop desde a abertura (autoplay quando permitido, senão na primeira interação), slideshow e pedido inicial; mesma instância, pausa no slide 10 e retomada no 10. Sem processamento adicional |
 | Cat Laughing Meme Sound Effect.mp4 | 5,272 s | Cada clique de ajuda; repetir interrompe a risada anterior, sem empilhar |
 | yippee yippee yippe yippee yippee yippee yippee yippee hehehehe woahhhhh 🍽️🍽️🍽️🍽️🍽️🍽️🍽️🍽️🍽️.mp4 | 11,750 s | Vitória em qualquer SIM |
 | ittai itsu kara.m4a | 5,952 s | Primeira fala da revelação, após 1,2 s de pausa |

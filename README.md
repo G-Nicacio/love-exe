@@ -1,6 +1,6 @@
 # LOVE.exe
 
-Uma apresentação branca, preta e vermelha de 60 segundos, com fotos e memes locais. Depois: pedido romântico, quatro desafios em terminal e vidro rachando sobre a própria tela do pedido, com as falas reais do dono. React + TypeScript + Vite. Sem backend, autenticação, analytics, cookies ou armazenamento do nome.
+Uma apresentação branca, preta e vermelha de 66 segundos, com fotos e memes locais. Depois: pedido romântico, quatro desafios em terminal e vidro rachando sobre a própria tela do pedido, com as falas reais do dono. React + TypeScript + Vite. Sem backend, autenticação, analytics, cookies ou armazenamento do nome.
 
 ## Executar
 
@@ -21,7 +21,7 @@ npm test
 O [inventário completo](ASSET_INVENTORY.md) lista todos os arquivos, dimensões, durações, associações e reservas não utilizadas. O site usa diretamente os arquivos originais MP4/M4A/JPG/PNG fornecidos, sem downloads ou conversões. Os MP4s são reproduzidos como áudio. O GIF gatinhos pulando.gif é usado na vitória; no modo reduzido, há uma foto estática de Afrodite.
 
 - `src/data/media.ts`: caminhos reais de trilha, risada, vitória, falas, efeitos e gatos; nomes codificados corretamente, incluindo espaços e emojis.
-- `src/data/slides.ts`: conteúdo, imagens e duração. Total 60.000ms. Slide 9 é apenas texto preto no branco durante 4s. Slide 10 é só título e fotos de Nyx, Zeus e Afrodite.
+- `src/data/slides.ts`: conteúdo, imagens e duração. Total 66.000ms. Slide 10 é apenas texto preto no branco durante 4s. Slide 11 é só título e fotos de Nyx, Zeus e Afrodite.
 - `src/data/puzzles.ts`: respostas aceitas, normalização, três níveis de deboche/dica e feedback.
 - `src/data/cutscene.ts`: pausa, intervalo, legendas e ponto da quebra relativo à gravação.
 - `src/machine.ts`: máquina de estados preservada.
@@ -37,8 +37,10 @@ Fotos usam `object-fit: contain`. Não há corte automático ou placeholders qua
 
 SIM no primeiro pedido já vence. NÃO passa por quatro confirmações com posições alternadas. Os desafios aceitam 5, 20, GATO e TARTARUGAS (sem distinção de caixa, acentos ou espaços). Após eles, novo pedido; NÃO dispara a cutscene. Após a quebra, a mesma tela do pedido permanece, com SIM e sem NÃO, sem opção de encerrar nessa tela. SIM abre EBA/YIPPI, com gatinhos pulando.gif e o áudio yippee. Também é possível pular/encerrar a cena e reiniciar a experiência.
 
-Testes automatizados cobrem transições, respostas, duração de 60s, pausa dramática de 4s, legendas e existência de todos os caminhos de mídia usados. Faça uma revisão audiovisual após substituir gravações: entrada sem som, clique, continuidade, pausa, retorno, risada, falas, quebra e ambos os finais. Confira celular, Tab/Enter, mute e movimento reduzido.
+Testes automatizados cobrem transições, respostas, duração de 66s, pausa dramática de 4s, legendas e existência de todos os caminhos de mídia usados. Faça uma revisão audiovisual após substituir gravações: entrada sem som, clique, continuidade, pausa, retorno, risada, falas, quebra e ambos os finais. Confira celular, Tab/Enter, mute e movimento reduzido.
 
 ## Vercel
 
 Importe o repositório: preset **Vite**, Node **24.x**, instalação `npm ci`, build `npm run build`, saída `dist`. `vercel.json` já define framework, build e saída. Não precisa de rewrite: o fluxo vive no estado React e recarregar volta ao início. Nenhum deploy é realizado automaticamente.
+
+O slide SEI COZINHAR usa as três imagens fornecidas e aparece antes dos idiomas. As alternativas de fonte terminam em Arial/Helvetica/sans-serif, sem cursiva genérica; no celular, títulos têm mais espaço entre letras e linhas.

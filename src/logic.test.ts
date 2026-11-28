@@ -33,15 +33,22 @@ describe('respostas e dados da experiência', () => {
       expect(puzzles[i].hints).toHaveLength(3)
     }
   })
-  it('mantém um minuto de apresentação e silêncio antes dos gatos', () => {
-    expect(slides).toHaveLength(11)
-    expect(slides.reduce((sum, slide) => sum + slide.duration, 0)).toBe(60000)
-    expect(slides[8].silent).toBe(true)
-    expect(slides[8].duration).toBe(4000)
-    expect(slides[8].images).toBeUndefined()
-    expect(slides[8].subtitle).toBeUndefined()
-    expect(slides[9].cats).toBe(true)
-    expect(slides[9].silent).toBeUndefined()
+  it('mantém aproximadamente um minuto e silêncio antes dos gatos', () => {
+    expect(slides).toHaveLength(12)
+    expect(slides.reduce((sum, slide) => sum + slide.duration, 0)).toBe(66000)
+    const serious = slides.findIndex(slide => slide.silent)
+    expect(slides[serious].duration).toBe(4000)
+    expect(slides[serious].images).toBeUndefined()
+    expect(slides[serious].subtitle).toBeUndefined()
+    expect(slides[serious + 1].cats).toBe(true)
+    expect(slides[serious + 1].silent).toBeUndefined()
+  })
+  it('inclui as três fotos de cozinheiro imediatamente antes dos idiomas', () => {
+    const cooking = slides.findIndex(slide => slide.red === 'COZINHAR')
+    expect(cooking).toBeGreaterThan(-1)
+    expect(slides[cooking + 1].red).toBe('6 IDIOMAS')
+    expect(slides[cooking].images).toHaveLength(3)
+    expect(slides[cooking].subtitle).toBe('(comida pode nao ficar boa mas fogo na casa eu nunca coloquei)')
   })
   it('mantém legendas contíguas até o fim da cena', () => {
     expect(cutscene.captions[0].start).toBe(0)
