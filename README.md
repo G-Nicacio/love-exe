@@ -45,3 +45,5 @@ Testes automatizados cobrem transições, respostas, duração de 66s, pausa dra
 Importe o repositório: preset **Vite**, Node **24.x**, instalação `npm ci`, build `npm run build`, saída `dist`. `vercel.json` já define framework, build e saída. Não precisa de rewrite: o fluxo vive no estado React e recarregar volta ao início. Nenhum deploy é realizado automaticamente.
 
 O slide SEI COZINHAR usa as três imagens fornecidas e aparece antes dos idiomas. As alternativas de fonte terminam em Arial/Helvetica/sans-serif, sem cursiva genérica; no celular, títulos têm mais espaço entre letras e linhas.
+
+A quebra usa 24 polígonos irregulares com fragmentos da própria tela, reflexos leves e queda por gravidade (src/glassGeometry.ts). O impacto inclui um único flash branco de 140ms, opacidade máxima de 0.16, sem repetição. Movimento reduzido desativa o flash, o anel de impacto e os estilhaços em movimento. A quebra continua sincronizada com o fim real de kudakero.m4a.

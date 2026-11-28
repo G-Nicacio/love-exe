@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { cutscene } from '../data/cutscene'
 import { releaseHasEnded } from '../audioTimeline'
+import { glassShards } from '../glassGeometry'
 
 type Stage = 'pause' | 'revelation' | 'gap' | 'release' | 'shatter'
 interface Props {
+  surface: ReactNode
   onDone: () => void; onExit: () => void; onShatter: () => void; onCrack: () => void
   narration: (release?: boolean) => void; startTension: () => void
   stopVoice: () => void; stopCracking: () => void
@@ -20,7 +23,6 @@ const cracks = [
   'M520 310 370 335 295 410 165 425 0 530 M295 410 275 505 185 540 M165 425 100 365 0 370',
   'M520 310 385 260 270 275 195 200 0 180 M270 275 200 330 95 295 M195 200 185 115 95 85',
 ]
-const edge = [[0,0],[250,0],[500,0],[750,0],[1000,0],[1000,175],[1000,350],[1000,525],[1000,700],[750,700],[500,700],[250,700],[0,700],[0,525],[0,350],[0,175]]
 export function Cutscene(props: Props) {
   const [frame, setFrame] = useState({ stage: 'pause' as Stage, broken: false, progress: 0 })
   const callbacks = useRef(props); callbacks.current = props
@@ -54,12 +56,17 @@ export function Cutscene(props: Props) {
   const caption = { pause: '', revelation: cutscene.captions[1].text, gap: '', release: cutscene.captions[3].text, shatter: '' }[frame.stage]
   return <section className={`glass-scene-overlay ${frame.broken ? 'glass-broken' : ''}`} aria-label="Vidro rachando sobre o pedido" >
     <svg className="crack-drawing" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+      {glassShards.map((shard,i) => <polygon key={i} points={shard.points} pathLength="1" className="glass-cell-crack" style={{strokeDashoffset:1-Math.max(0, Math.min(1,(frame.progress-shard.revealAt)/(1-shard.revealAt)))}} />)}
       {cracks.map((path,i) => <g key={path} style={{strokeDashoffset:1-Math.max(0,(frame.progress-i*.045)/(1-i*.045))}}><path d={path} pathLength="1" className="crack-shadow" /><path d={path} pathLength="1" className="crack-light" /></g>)}
     </svg>
-    {frame.broken && <svg className="glass-fragments" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">{edge.map(([x,y],i) => {
-      const next = edge[(i+1)%edge.length]; const angle = Math.atan2(y-310,x-520)
-      return <polygon key={i} points={`520,310 ${x},${y} ${next[0]},${next[1]}`} style={{'--dx':`${Math.cos(angle)*100}vw`,'--dy':`${Math.sin(angle)*100}vh`,'--turn':`${i%2 ? 35 : -35}deg`,'--delay':`${i*.015}s`} as React.CSSProperties} />
-    })}</svg>}
+    {frame.broken && <>
+      <div className="glass-shards" aria-hidden="true" inert>{glassShards.map((shard,i) => <div key={i} className="glass-shard" style={{clipPath:shard.clipPath, WebkitClipPath:shard.clipPath, transformOrigin:`${shard.center.x/10}% ${shard.center.y/7}%`, '--drift':`${shard.drift}vw`, '--lift':`${shard.lift}vh`, '--turn':`${shard.turn}deg`, '--delay':`${shard.delay}s`, '--fall-time':`${shard.duration}s`, '--refract':`${shard.refract}px`} as React.CSSProperties}>
+        <div className="glass-shard-surface">{props.surface}</div>
+        <svg viewBox="0 0 1000 700" preserveAspectRatio="none"><polygon points={shard.points} /></svg>
+      </div>)}</div>
+      <div className="glass-impact-ring" aria-hidden="true" />
+      <div className="glass-impact-flash" aria-hidden="true" />
+    </>}
     <p className="glass-caption">{caption}</p>
   </section>
 }

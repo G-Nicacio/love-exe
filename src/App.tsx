@@ -51,7 +51,7 @@ export default function App() {
       {phase === 'puzzles' && <Puzzles onDone={() => send('SOLVED')} onCorrect={() => audio.effect('acerto')} onHelp={() => audio.effect('risada')} />}
       {(phase === 'finalProposal' || phase === 'cutscene' || phase === 'lastChance') && <div className="proposal-scene">
         <div inert={phase === 'cutscene'}><Proposal final name={name} hideNo={phase === 'lastChance' || glassBroken} disabled={phase === 'cutscene'} onYes={yes} onNo={() => { setGlassBroken(false); audio.stopMusic(); send('NO') }} /></div>
-        {phase === 'cutscene' && <Cutscene onDone={() => send('SCENE_DONE')} onExit={() => send('EXIT')} onShatter={() => { setGlassBroken(true); audio.effect('vidro') }} onCrack={() => audio.effect('rachadura')} narration={audio.narration} startTension={audio.startTension} stopVoice={audio.stopVoice} stopCracking={audio.stopCracking} voiceSnapshot={audio.voiceSnapshot} />}
+        {phase === 'cutscene' && <Cutscene surface={<Proposal final name={name} disabled onYes={() => {}} onNo={() => {}} />} onDone={() => send('SCENE_DONE')} onExit={() => send('EXIT')} onShatter={() => { setGlassBroken(true); audio.effect('vidro') }} onCrack={() => audio.effect('rachadura')} narration={audio.narration} startTension={audio.startTension} stopVoice={audio.stopVoice} stopCracking={audio.stopCracking} voiceSnapshot={audio.voiceSnapshot} />}
       </div>}
       {(phase === 'victory' || phase === 'exit') && <Ending name={name} victory={phase === 'victory'} reducedMotion={reduced} onRestart={() => send('RESTART')} />}
     </main>
