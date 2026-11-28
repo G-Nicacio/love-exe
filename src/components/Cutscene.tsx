@@ -7,9 +7,9 @@ import { glassShards } from '../glassGeometry'
 type Stage = 'pause' | 'revelation' | 'gap' | 'release' | 'shatter'
 interface Props {
   surface: ReactNode
-  onDone: () => void; onExit: () => void; onShatter: () => void; onCrack: () => void
+  onDone: () => void; onExit: () => void; onShatter: () => void
   narration: (release?: boolean) => void; startTension: () => void
-  stopVoice: () => void; stopCracking: () => void
+  stopVoice: () => void
   voiceSnapshot: () => { time: number; ended: boolean; failed: boolean; playing: boolean } | null
 }
 // Desenho vetorial original do vidro: troncos e ramificações, revelados por traço.
@@ -24,15 +24,15 @@ const cracks = [
   'M520 310 385 260 270 275 195 200 0 180 M270 275 200 330 95 295 M195 200 185 115 95 85',
 ]
 export function Cutscene(props: Props) {
-  const [frame, setFrame] = useState({ stage: 'pause' as Stage, broken: false, progress: 0 })
+  const [frame, setFrame] = useState({ stage: 'pause' as Stage, broken: false, progress: .025 })
   const callbacks = useRef(props); callbacks.current = props
   useEffect(() => {
-    let stage: Stage = 'pause'; let since = performance.now(); let crackSince = 0; let broken = false
+    let stage: Stage = 'pause'; let since = performance.now(); let broken = false
+    const crackSince = since
     const breakGlass = () => { if (!broken) { broken = true; callbacks.current.onShatter() } }
     const enter = (next: Stage) => {
       stage = next; since = performance.now()
       if (next === 'revelation') {
-        crackSince = since; callbacks.current.onCrack()
         callbacks.current.startTension(); callbacks.current.narration()
       }
       if (next === 'release') callbacks.current.narration(true)
@@ -48,10 +48,10 @@ export function Cutscene(props: Props) {
         // A duração nominal não adianta a quebra se o áudio estiver carregando.
         if (releaseHasEnded(voice, elapsed)) enter('shatter')
       } else if (stage === 'shatter' && elapsed >= cutscene.tail) callbacks.current.onDone()
-      setFrame({ stage, broken, progress: crackSince ? Math.min(1,(performance.now()-crackSince)/1000/cutscene.crackDuration) : 0 })
+      setFrame({ stage, broken, progress: Math.min(1,.025+(performance.now()-crackSince)/1000/cutscene.crackDuration) })
     }, 33)
     // A quebra dura mais que a animação: deixa esse som terminar na tela do SIM.
-    return () => { window.clearInterval(interval); callbacks.current.stopVoice(); callbacks.current.stopCracking() }
+    return () => { window.clearInterval(interval); callbacks.current.stopVoice() }
   }, [])
   const caption = { pause: '', revelation: cutscene.captions[1].text, gap: '', release: cutscene.captions[3].text, shatter: '' }[frame.stage]
   return <section className={`glass-scene-overlay ${frame.broken ? 'glass-broken' : ''}`} aria-label="Vidro rachando sobre o pedido" >

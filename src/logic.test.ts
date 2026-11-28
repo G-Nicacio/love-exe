@@ -58,7 +58,8 @@ describe('respostas e dados da experiência', () => {
   it('reserva toda a fala de liberação antes da quebra e configura Treachery em 45s', () => {
     expect(cutscene.captions[3].end - cutscene.captions[3].start).toBeCloseTo(cutscene.releaseDuration, 5)
     expect(cutscene.tensionStart).toBe(45)
-    expect(decodeURIComponent(media.crack)).toContain('Slowly Breaking Glass')
+    expect(decodeURIComponent(media.crack)).toContain('Glass breaking sound _ Breaking glass sound effect #shorts.mp4')
+    expect(media.crack).toContain('%23shorts')
     expect(decodeURIComponent(media.shatter)).toContain('glass crack effect')
     expect(decodeURIComponent(media.victoryGif)).toContain('gatinhos pulando.gif')
   })

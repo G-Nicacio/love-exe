@@ -8,7 +8,7 @@ export const media = {
   revelation: audioAsset('ittai itsu kara.m4a'),
   release: audioAsset('kudakero.m4a'),
   tension: audioAsset('Treachery.mp4'),
-  crack: audioAsset('Slowly Breaking Glass Sound Effect.mp4'),
+  crack: audioAsset('Glass breaking sound _ Breaking glass sound effect #shorts.mp4'),
   shatter: audioAsset('glass crack effect.mp4'),
   victoryGif: imageAsset('gatinhos pulando.gif'),
 }

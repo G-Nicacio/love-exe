@@ -1,6 +1,6 @@
 # Inventário audiovisual — LOVE.exe
 
-Inspeção local: 29 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 WAVs antigos em assets. O GIF gatinhos pulando.gif tem 165×165 e 68 quadros, e aparece na vitória. Os MP4s são usados como fontes de áudio, sem exibir seus quadros. Dimensões das imagens medidas com System.Drawing; durações medidas pelo leitor de metadados do Windows. Nenhum original foi alterado, convertido ou baixado. Nomes originais preservados e codificados nos URLs em `src/data/media.ts`.
+Inspeção local: 29 JPG/PNG, 1 GIF e 9 MP4/M4A fornecidos, além de 6 SVGs e 4 WAVs antigos em assets. O GIF gatinhos pulando.gif tem 165×165 e 68 quadros, e aparece na vitória. Os MP4s são usados como fontes de áudio, sem exibir seus quadros. Dimensões das imagens medidas com System.Drawing; durações medidas pelo leitor de metadados do Windows. Nenhum original foi alterado, convertido ou baixado. Nomes originais preservados e codificados nos URLs em `src/data/media.ts`.
 
 ## Imagens em public/assets/images
 
@@ -49,7 +49,8 @@ As fotos preservam a proporção e usam `object-fit: contain`; não há recorte 
 | kudakero.m4a | 3,520 s | Invocação após a primeira fala; a quebra aguarda o fim real de kudakero.m4a |
 | Treachery.mp4 | 202,120 s | Fundo da cutscene a 22% do volume selecionado, começa aos 45 segundos com a primeira fala e continua após a quebra até SIM, encerrar ou reiniciar |
 | glass crack effect.mp4 | 8,533 s | Quebra definitiva do vidro, no fim da invocação; toca até o fim mesmo após a animação |
-| Slowly Breaking Glass Sound Effect.mp4 | 8,042 s | Rachaduras progressivas sobre a tela do pedido, começando com a primeira fala; interrompido na quebra |
+| Glass breaking sound _ Breaking glass sound effect #shorts.mp4 | 3,100 s | Rachaduras: toca diretamente no clique de NÃO, sem esperar a primeira fala |
+| Slowly Breaking Glass Sound Effect.mp4 | 8,042 s | Reserva, substituído pelo novo áudio de rachadura |
 | acerto.wav | 0,700 s | Efeito sintético anterior mantido apenas para resposta correta |
 | vitoria.wav | 3,000 s | Não utilizado; substituído por yippee |
 | vidro.wav | 1,400 s | Não utilizado; substituído pelos dois efeitos reais |
