@@ -5,6 +5,8 @@ import { AudioMixer } from './audioMixer'
 export const MUSIC_PATH = media.music
 // Volume fixo das duas falas: 0 = silêncio, 1 = original. Independente das músicas.
 export const VOICE_BASE_VOLUME = .7
+// O novo estalo inicial é bem mais alto que os demais efeitos.
+export const CRACK_BASE_VOLUME = .3
 export type Effect = 'acerto' | 'vitoria' | 'vidro' | 'risada' | 'rachadura'
 const effectPaths: Record<Effect, string> = {
   acerto: '/assets/audio/acerto.wav', vitoria: media.victory,
@@ -52,8 +54,9 @@ export function useAudio() {
   }, [])
   useEffect(() => {
     if (voice.current) { voice.current.volume = mixer.current ? 1 : VOICE_BASE_VOLUME; voice.current.muted = muted }
-    for (const track of effects.current.values()) {
-      if (track) { track.volume = 1; track.muted = muted }
+    for (const [name, track] of effects.current) {
+      track.volume = name === 'rachadura' ? CRACK_BASE_VOLUME : 1
+      track.muted = muted
     }
     if (mixer.current) mixer.current.setSettings(volume, muted)
     else {
@@ -87,7 +90,7 @@ export function useAudio() {
   const play = useCallback((track: HTMLAudioElement | null, level = 1) => {
     if (!track) return
     const isMusic = track === music.current || track === tension.current
-    track.volume = isMusic ? (mixer.current ? 1 : settings.current.volume * level) : track === voice.current && !mixer.current ? VOICE_BASE_VOLUME : 1
+    track.volume = isMusic ? (mixer.current ? 1 : settings.current.volume * level) : track === voice.current ? (mixer.current ? 1 : VOICE_BASE_VOLUME) : level
     track.muted = settings.current.muted
     void track.play().catch(error => { if (!(error instanceof DOMException && error.name === 'AbortError')) setAudioError(true) })
   }, [])
@@ -121,10 +124,11 @@ export function useAudio() {
     track.pause()
     mixer.current?.stopEffect(effectPaths[name])
     if (name === 'vidro') stopCracking()
-    if (mixer.current?.playEffect(effectPaths[name])) return
+    const level = name === 'rachadura' ? CRACK_BASE_VOLUME : 1
+    if (mixer.current?.playEffect(effectPaths[name], level)) return
     track.currentTime = 0
     track.onerror = () => setAudioError(true)
-    play(track)
+    play(track, level)
   }, [play, stopCracking])
   const narration = useCallback((release = false) => {
     const track = voice.current

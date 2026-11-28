@@ -67,6 +67,22 @@ describe('mixagem de áudio', () => {
     expect(sources[1].stop).toHaveBeenCalledOnce()
     mixer.dispose()
   })
+  it('aplica ganho reduzido ao estalo sem alterar os demais efeitos ou seguir o slider', async () => {
+    vi.stubGlobal('fetch',vi.fn(async () => ({ ok:true, arrayBuffer:async () => new ArrayBuffer(2) })))
+    const { context, gains, sources } = fakeContext()
+    const mixer = new AudioMixer(context)
+    await Promise.all([mixer.prepareEffect('/crack.mp4'), mixer.prepareEffect('/shatter.mp4')])
+    expect(mixer.playEffect('/crack.mp4', .3)).toBe(true)
+    expect(mixer.playEffect('/shatter.mp4')).toBe(true)
+    expect(gains[1].gain.value).toBe(.3)
+    expect(gains[2].gain.value).toBe(1)
+    mixer.setSettings(0, false)
+    expect(gains[1].gain.value).toBe(.3)
+    expect(gains[0].gain.setTargetAtTime).toHaveBeenLastCalledWith(1,2,.015)
+    sources[0].onended()
+    expect(gains[1].disconnect).toHaveBeenCalledOnce()
+    mixer.dispose()
+  })
   it('mantém fallback HTML para efeitos ainda não decodificados e cancela carregamentos ao sair', async () => {
     let resolve
     let signal

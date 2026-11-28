@@ -1,4 +1,4 @@
-// Dois caminhos independentes: volume das músicas e efeitos em nível original.
+// Músicas, falas e efeitos têm controles de ganho independentes.
 export class AudioMixer {
   private music = new Map<HTMLAudioElement, { source: MediaElementAudioSourceNode; gain: GainNode; level: number }>()
   private voices = new Map<HTMLAudioElement, { source: MediaElementAudioSourceNode; gain: GainNode; level: number }>()
@@ -67,17 +67,21 @@ export class AudioMixer {
     }
   }
 
-  playEffect(url: string) {
+  playEffect(url: string, level = 1) {
     const buffer = this.buffers.get(url)
     if (!buffer || this.disposed || this.context.state !== 'running') return false
     this.playing.get(url)?.stop()
     const source = this.context.createBufferSource()
+    const gain = this.context.createGain()
+    gain.gain.value = level
     source.buffer = buffer
-    source.connect(this.effectGain)
+    source.connect(gain)
+    gain.connect(this.effectGain)
     this.playing.set(url, source)
     source.onended = () => {
       if (this.playing.get(url) === source) this.playing.delete(url)
       source.disconnect()
+      gain.disconnect()
     }
     source.start()
     return true

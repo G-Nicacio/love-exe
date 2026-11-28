@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { cutscene } from '../data/cutscene'
-import { releaseHasEnded } from '../audioTimeline'
+import { crackProgress, releaseHasEnded } from '../audioTimeline'
 import { glassShards } from '../glassGeometry'
 
 type Stage = 'pause' | 'revelation' | 'gap' | 'release' | 'shatter'
@@ -28,7 +28,6 @@ export function Cutscene(props: Props) {
   const callbacks = useRef(props); callbacks.current = props
   useEffect(() => {
     let stage: Stage = 'pause'; let since = performance.now(); let broken = false
-    const crackSince = since
     const breakGlass = () => { if (!broken) { broken = true; callbacks.current.onShatter() } }
     const enter = (next: Stage) => {
       stage = next; since = performance.now()
@@ -48,7 +47,8 @@ export function Cutscene(props: Props) {
         // A duração nominal não adianta a quebra se o áudio estiver carregando.
         if (releaseHasEnded(voice, elapsed)) enter('shatter')
       } else if (stage === 'shatter' && elapsed >= cutscene.tail) callbacks.current.onDone()
-      setFrame({ stage, broken, progress: Math.min(1,.025+(performance.now()-crackSince)/1000/cutscene.crackDuration) })
+      // Usa o relógio da etapa atual: trocar de fala não reaproveita o tempo da anterior.
+      setFrame({ stage, broken, progress: crackProgress(stage, (performance.now()-since)/1000, callbacks.current.voiceSnapshot()) })
     }, 33)
     // A quebra dura mais que a animação: deixa esse som terminar na tela do SIM.
     return () => { window.clearInterval(interval); callbacks.current.stopVoice() }

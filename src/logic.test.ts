@@ -5,7 +5,7 @@ import { isCorrect, normalizeAnswer, puzzles } from './data/puzzles'
 import { slides, slideEntrances } from './data/slides'
 import { cutscene } from './data/cutscene'
 import { media } from './data/media'
-import { releaseHasEnded } from './audioTimeline'
+import { crackProgress, releaseHasEnded } from './audioTimeline'
 
 describe('fluxo completo', () => {
   it('permite vitória imediata e respeita encerramento após a cena', () => {
@@ -70,6 +70,28 @@ describe('respostas e dados da experiência', () => {
     expect(releaseHasEnded({ ...playing, ended: true }, 3.6)).toBe(true)
     expect(releaseHasEnded({ ...playing, failed: true }, 0)).toBe(false)
     expect(releaseHasEnded({ ...playing, failed: true }, 4)).toBe(true)
+  })
+  it('continua desenhando as rachaduras depois que o estalo termina e durante as duas falas', () => {
+    const snapshot = (time: number) => ({ time, playing: true, ended: false, failed: false })
+    const progress = [
+      crackProgress('pause', 0, null),
+      crackProgress('pause', cutscene.pause, null),
+      crackProgress('revelation', 1.9, snapshot(1.9)), // estalo de 3,1s já terminou
+      crackProgress('revelation', 4, snapshot(4)),
+      crackProgress('revelation', cutscene.revelationDuration, snapshot(cutscene.revelationDuration)),
+      crackProgress('gap', 0, null),
+      crackProgress('release', 0, snapshot(0)),
+      crackProgress('release', 2, snapshot(2)),
+      crackProgress('release', cutscene.releaseDuration, snapshot(cutscene.releaseDuration)),
+      crackProgress('shatter', 0, null),
+    ]
+    progress.slice(1).forEach((value, i) => expect(value).toBeGreaterThanOrEqual(progress[i]))
+    expect(progress[3]).toBeGreaterThan(progress[2])
+    expect(progress[7]).toBeGreaterThan(progress[6])
+    expect(progress[8]).toBeLessThan(1)
+    expect(progress[9]).toBe(1)
+    expect(crackProgress('release', 30, { ...snapshot(2), playing: false })).toBe(progress[7])
+    expect(crackProgress('release', 2, { ...snapshot(0), failed: true })).toBe(progress[7])
   })
   it('define uma entrada para cada imagem, inclusive slides com mais de duas', () => {
     slides.forEach((slide,i) => expect(slideEntrances[i]).toHaveLength(slide.cats ? 3 : slide.images?.length ?? 0))

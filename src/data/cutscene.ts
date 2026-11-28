@@ -2,14 +2,13 @@ import { media } from './media'
 // A quebra é disparada pelo fim real de kudakero.m4a, não por um offset na fala.
 const pause = 1.2
 const revelationDuration = 5.9521875
-const crackDuration = 3.1
 const releaseDuration = 3.5201041
-const gap = Math.max(0, crackDuration - revelationDuration - releaseDuration)
+const gap = 0
 const releaseStart = pause + revelationDuration + gap
 const tail = 1.8
 const duration = releaseStart + releaseDuration + tail
 export const cutscene = {
-  audio: media.revelation, pause, gap, crackDuration, releaseDuration, tail, duration,
+  audio: media.revelation, pause, gap, revelationDuration, releaseDuration, tail, duration,
   tensionStart: 45,
   captions: [
     { start:0, end:pause, text:'' },
