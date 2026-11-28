@@ -125,3 +125,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .entry h1, .bad-slide h1, .center-stage h1 { letter-spacing: 0; line-height: 1.12; }
   .slide-subtitle { line-height: 1.45; }
 }
+/* As respostas agora dizem a escolha inteira, sem estourar a largura do celular. */
+.confirmation .choice-buttons { flex-wrap: wrap; max-width: 100%; gap: 20px 35px; }
+.confirmation .yes-button { font-size: clamp(28px,4.5vw,60px); padding: 18px 26px; max-width: 100%; overflow-wrap: anywhere; }
+.confirmation .no-button { max-width: 165px; line-height: 1.5; padding: 10px; }

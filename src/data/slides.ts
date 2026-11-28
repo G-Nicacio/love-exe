@@ -4,7 +4,7 @@ export type Entrance = 'from-left' | 'from-right' | 'spin-in' | 'fly-in' | 'boun
 export const slideEntrances: Entrance[][] = [
   ['from-left', 'spin-in', 'drop-in'],
   ['from-right', 'bounce-in', 'fly-in'],
-  ['from-left', 'from-right'],
+  ['from-left', 'from-right', 'zoom-in'],
   ['drop-in', 'fly-in'],
   ['from-left', 'spin-in', 'from-right'],
   ['spin-in'],
@@ -28,7 +28,7 @@ export interface Slide {
 export const slides: Slide[] = [
   { title: 'MOTIVOS PRA', red: 'ME NAMORAR', duration: 5000, images: ['apaixonado.jpg', 'beijado.png', 'coracao.jpg'] },
   { title: 'EU SOU MUITO', red: 'LEGAL!!!!!', subtitle: 'fonte: eu mesmo', duration: 5000, images: ['eu.jpg', 'joia.jpg', 'apontando pra camera.jpg'] },
-  { title: 'TENHO', red: '40 DE BRAÇO 💪', duration: 5000, images: ['se liga nos braco.jpg', 'mostrar o braco com essas orelhinhas kawai dao um charme.jpg'] },
+  { title: 'TENHO', red: '40 DE BRAÇO 💪', duration: 5000, images: ['se liga nos braco.jpg', 'mostrar o braco com essas orelhinhas kawai dao um charme.jpg', 'TAPORRA.jpg'] },
   { title: 'SOU GAROTO DE', red: 'PROGRAMA', subtitle: 'você está literalmente usando um exemplo agora', duration: 5000, images: ['programer.jpg', 'menino hacker homem.jpg'] },
   { title: 'SEI', red: 'COZINHAR', subtitle: '(comida pode nao ficar boa mas fogo na casa eu nunca coloquei)', duration: 6000, images: ['chef de cozinha.jpg', 'eu cozinhando.jpg', 'chef jacquin.png'] },
   { title: 'FALO', red: 'SEIS (6) IDIOMAS', lines: ['portugues (br e pt) e ingles: fluente', 'espanhol: avançado (fluente em portunhol)', 'frances e italiano: duolingo', 'japones: anime'], subtitle: 'bonjour bankai arrivederci ulala mamma mia', duration: 7000, images: ['todas as lingas.jpg'] },

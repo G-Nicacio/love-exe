@@ -1,6 +1,6 @@
 # Inventário audiovisual — LOVE.exe
 
-Inspeção local: 28 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 WAVs antigos em assets. O GIF gatinhos pulando.gif tem 165×165 e 68 quadros, e aparece na vitória. Os MP4s são usados como fontes de áudio, sem exibir seus quadros. Dimensões das imagens medidas com System.Drawing; durações medidas pelo leitor de metadados do Windows. Nenhum original foi alterado, convertido ou baixado. Nomes originais preservados e codificados nos URLs em `src/data/media.ts`.
+Inspeção local: 29 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 WAVs antigos em assets. O GIF gatinhos pulando.gif tem 165×165 e 68 quadros, e aparece na vitória. Os MP4s são usados como fontes de áudio, sem exibir seus quadros. Dimensões das imagens medidas com System.Drawing; durações medidas pelo leitor de metadados do Windows. Nenhum original foi alterado, convertido ou baixado. Nomes originais preservados e codificados nos URLs em `src/data/media.ts`.
 
 ## Imagens em public/assets/images
 
@@ -14,6 +14,7 @@ Inspeção local: 28 JPG/PNG, 1 GIF e 8 MP4/M4A fornecidos, além de 6 SVGs e 4 
 | se liga nos braco.jpg | 1200×1600 | Foto mostrando os braços; slide 3 |
 | mostrar o braco com essas orelhinhas kawai dao um charme.jpg | 1200×1600 | Foto lateral do braço; slide 3 |
 | apontando pra camera.jpg | 432×462 | Homem apontando, com watermark já na imagem; slide 2 |
+| TAPORRA.jpg | 447×447 | Reação de surpresa; terceira imagem do slide 3, com entrada em zoom |
 | programer.jpg | 1200×986 | Meme de programador com fundo binário; slide 4 |
 | menino hacker homem.jpg | 404×280 | Meme “Felipe / habilidade: quebrar códigos”; slide 4 |
 | chef de cozinha.jpg | 991×1300 | Clipart de cozinheiro; slide 5 |

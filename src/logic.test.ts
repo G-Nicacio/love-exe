@@ -46,7 +46,7 @@ describe('respostas e dados da experiência', () => {
   it('inclui as três fotos de cozinheiro imediatamente antes dos idiomas', () => {
     const cooking = slides.findIndex(slide => slide.red === 'COZINHAR')
     expect(cooking).toBeGreaterThan(-1)
-    expect(slides[cooking + 1].red).toBe('6 IDIOMAS')
+    expect(slides[cooking + 1].title).toBe('FALO')
     expect(slides[cooking].images).toHaveLength(3)
     expect(slides[cooking].subtitle).toBe('(comida pode nao ficar boa mas fogo na casa eu nunca coloquei)')
   })

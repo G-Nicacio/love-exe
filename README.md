@@ -22,6 +22,7 @@ O [inventário completo](ASSET_INVENTORY.md) lista todos os arquivos, dimensões
 
 - `src/data/media.ts`: caminhos reais de trilha, risada, vitória, falas, efeitos e gatos; nomes codificados corretamente, incluindo espaços e emojis.
 - `src/data/slides.ts`: conteúdo, imagens e duração. Total 66.000ms. Slide 10 é apenas texto preto no branco durante 4s. Slide 11 é só título e fotos de Nyx, Zeus e Afrodite.
+- `src/data/proposal.ts`: perguntas e rótulos coerentes das confirmações; aceitar sempre leva ao romance, confirmar recusa avança até os desafios.
 - `src/data/puzzles.ts`: respostas aceitas, normalização, três níveis de deboche/dica e feedback.
 - `src/data/cutscene.ts`: pausa, intervalo, legendas e ponto da quebra relativo à gravação.
 - `src/machine.ts`: máquina de estados preservada.
