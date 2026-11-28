@@ -13,7 +13,7 @@ export function Proposal({ name, final = false, hideNo = false, disabled = false
     <div className="proposal-heart" aria-hidden="true">♥</div>
     <p className="salutation">{name}, chegou a hora.</p>
     <h1 tabIndex={-1}>{confirmation ? confirmation.question : <>voce aceita ser o<br /><em>six do meu seven?</em></>}</h1>
-    <p aria-live="polite">{confirmation ? confirmation.message : 'Benefícios: carinho, referências duvidosas e três enteados'}</p>
+    <p aria-live="polite">{final && hideNo ? 'Tudo fazia parte do meu plano. Você nunca teve escolha.' : confirmation ? confirmation.message : 'Benefícios: carinho, referências duvidosas e três enteados'}</p>
     <div className={`choice-buttons ${refusal % 2 === 0 ? 'swapped' : ''}`}>
       <button className="button yes-button" disabled={disabled} onClick={onYes}>{confirmation ? confirmation.acceptLabel : <>SIM <span aria-hidden="true">♥</span></>}</button>
       {!hideNo && <button className="no-button" disabled={disabled} onClick={refuse}>{confirmation ? confirmation.refuseLabel : 'nao grrr >:('}</button>}
