@@ -23,5 +23,5 @@ export function isCorrect(value: string, puzzle: Puzzle) {
   return puzzle.answers.some(answer => normalizeAnswer(answer) === normalizeAnswer(value))
 }
 
-export const wrongAnswers = ['O coração acelerou. O raciocínio ficou no ponto de ônibus.', 'Resposta rejeitada pelo conselho dos três gatos.', 'Quase! Mentira, não sei o quão perto. Mas tenta de novo.', 'Erro 404: acerto não encontrado. Sua dignidade continua em análise.']
+export const wrongAnswers = ['O coração acelerou. O raciocínio ficou no ponto de ônibus.', 'Resposta rejeitada pelo conselho dos três gatos.', 'Quase! Mentira, não sei o quão perto foi. Mas tenta de novo.', 'Erro 404: acerto não encontrado. Sua dignidade continua em análise.']
 

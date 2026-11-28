@@ -15,7 +15,7 @@ export const cutscene = {
     { start:0, end:pause, text:'' },
     { start:pause, end:pause+revelationDuration, text:'Desde quando você achou que eu não estava usando Kyōka Suigetsu?' },
     { start:pause+revelationDuration, end:releaseStart, text:'' },
-    { start:releaseStart, end:releaseStart+releaseDuration, text:'Quebre-se. Kyōka Suigetsu.' },
+    { start:releaseStart, end:releaseStart+releaseDuration, text:'Quebre, Kyōka Suigetsu.' },
     { start:releaseStart+releaseDuration, end:duration, text:'' },
   ],
 }
