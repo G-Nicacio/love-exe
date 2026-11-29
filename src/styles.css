@@ -106,6 +106,9 @@
 .glass-scene-controls { position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); display: flex; white-space: nowrap; background: #020908dd; color: #b1cbb5; }
 .victory-kittens { width: min(360px,65vw); max-height: 42vh; object-fit: contain; image-rendering: pixelated; margin: 5px 0 20px; }
 .victory h1 { font-family: 'Comic Sans MS',Arial,Helvetica,sans-serif; color: #000; }
+.instagram-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 14px; margin-bottom: 20px; border: 2px solid currentColor; color: #b00065; font-weight: bold; text-decoration: none; }
+.instagram-link:hover { background: #fff0f8; text-decoration: underline; }
+.instagram-link:focus-visible { outline: 3px solid #e00; outline-offset: 4px; }
 @keyframes glass-lines-disappear { to { opacity: 0; } }
 /* Mais figurinhas cabem sem cortar as fotos. */
 .slide-art.art-count-3 img { max-width: 29%; width: 29%; height: 90%; }
